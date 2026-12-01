@@ -27,7 +27,7 @@ bindkey '\eOF'    end-of-line        # gnome-terminal
 
 # initialize antidote plugin manager
 # TODO: Figure out how to infer this path
-ANTIDOTE_ZSH_PATH="/nix/store/b10clyb3w8k7d57w382qffr4xl2h8gvk-antidote-1.9.10/share/antidote/antidote.zsh"
+ANTIDOTE_ZSH_PATH="/nix/store/a3mgzq4gam7xk5lc7ks508zxjjiv05r2-antidote-1.10.3/share/antidote/antidote.zsh"
 if [[ ! -f "${ANTIDOTE_ZSH_PATH}" ]]; then
   echo "error: antidote not found at ${ANTIDOTE_ZSH_PATH}!"
   return
