@@ -3,6 +3,7 @@ return {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
+        nil_ls = {},
         ltex_plus = {
           filetypes = {
             "bib",

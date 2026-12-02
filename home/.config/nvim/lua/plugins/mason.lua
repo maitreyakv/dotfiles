@@ -6,7 +6,13 @@ return {
   config = function()
     require("mason").setup()
     require("mason-lspconfig").setup({
-      ensure_installed = { "tofu_ls", "ltex_plus", "prettierd", "prettier" },
+      ensure_installed = {
+        "ltex_plus",
+        "nil",
+        "prettier",
+        "prettierd",
+        "tofu_ls",
+      },
     })
   end,
 }

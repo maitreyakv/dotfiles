@@ -11,6 +11,7 @@ let
   });
 
   addNatalia = (builtins.getEnv "ADD_NATALIA") == "1";
+  corsairKeyboard = (builtins.getEnv "CORSAIR_KEYBOARD") == "1";
 in
 
 {
@@ -135,16 +136,36 @@ in
     };
   };
 
+
   # ckb-next for corsair keyboard lights
-  systemd.services.ckb-next-daemon = {
+  systemd.services.ckb-next-daemon = lib.mkIf corsairKeyboard {
     enable = true;
     wantedBy = [ "multi-user.target" ];
     serviceConfig = {
-      ExecStart = "${ckb-next-custom}/bin/ckb-next-daemon";
+      ExecStart = "${ckb-next-custom}/bin/ckb-next-daemon --hwload=always";
     };
   };
 
-  # fonts
+  # Start ckb-next, https://wiki.nixos.org/wiki/Corsair#Limitations
+  environment.etc."xdg/autostart/ckb-next.desktop".text = lib.mkIf corsairKeyboard ''
+    [Desktop Entry]
+    Type=Application
+    Name=ckb-next
+    Exec=${ckb-next-custom}/bin/ckb-next -b
+    X-GNOME-Autostart-enabled=true
+  '';
+
+  systemd.user.services.rustup-default-stable = {
+    description = "Set the default Rust toolchain to stable";
+    wantedBy = [ "default.target" ];
+    after = [ "network-online.target" ];
+    unitConfig.ConditionUser = "maitreya";
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.rustup}/bin/rustup default stable";
+    };
+  };
+
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
   ];
@@ -161,14 +182,11 @@ in
     }
   ];
 
-  # JAVA install
   programs.java.enable = true;
   programs.java.package = pkgs.jdk;
 
-  # docker
   virtualisation.docker.enable = true;
 
-  # Install ZSH
   programs.zsh.enable = true;
 
   # Configure Antidote to run with ZSH shells
