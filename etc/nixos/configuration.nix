@@ -257,7 +257,6 @@ in
   # Blacklist for exposed certificates
   security.pki.caCertificateBlacklist = [
     "Comodo AAA Services root"
-    "emSign ECC Root CA - G3"
   ];
 
   # TODO: Figure out how to install latest version of pulumi
