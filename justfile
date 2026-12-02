@@ -1,10 +1,10 @@
 help:
   @just --list
 
-rebuild-home: stow
+rebuild-home: link-configuration-nix stow
   sudo env ADD_NATALIA=1 nixos-rebuild switch
 
-rebuild-work: stow
+rebuild-work: link-configuration-nix stow
   sudo nixos-rebuild switch
 
 # TODO: Move this to nix
@@ -13,6 +13,11 @@ zeroclaw:
 
 stow:
   stow --target="$HOME" home
+
+link-configuration-nix:
+  sudo ln -sfnT \
+    "$(realpath ./etc/nixos/configuration.nix)" \
+    /etc/nixos/configuration.nix
 
 clean:
   sudo nix-collect-garbage -d \
