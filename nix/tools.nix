@@ -28,7 +28,6 @@ with pkgs; [
   mermaid-cli
   neovim
   nodejs_24
-  openai
   openssl
   opentofu
   oxker
