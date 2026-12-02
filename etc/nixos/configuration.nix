@@ -33,6 +33,9 @@ in
   # Enable networking
   networking.networkmanager.enable = true;
 
+  # Allow Temporal server traffic for Krevera Cloud development
+  networking.firewall.interfaces."br-krevera".allowedTCPPorts = [ 7233 ];
+
   # Set your time zone.
   time.timeZone = "America/New_York";
 
@@ -92,6 +95,8 @@ in
   # Allow certain unfree applications for work
   nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
     "slack"
+    "steam"
+    "steam-unwrapped"
   ];
 
   nixpkgs.overlays = [
@@ -186,6 +191,14 @@ in
     }
   ];
 
+  # Steam LOL
+  programs.steam.enable = true;
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
+
+  # JAVA install
   programs.java.enable = true;
   programs.java.package = pkgs.jdk;
 
