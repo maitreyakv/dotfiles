@@ -25,16 +25,6 @@ bindkey '\e[4~'   end-of-line        # Linux console
 bindkey '\e[F'    end-of-line        # xterm
 bindkey '\eOF'    end-of-line        # gnome-terminal
 
-# initialize antidote plugin manager
-# TODO: Figure out how to infer this path
-ANTIDOTE_ZSH_PATH="/nix/store/a3mgzq4gam7xk5lc7ks508zxjjiv05r2-antidote-1.10.3/share/antidote/antidote.zsh"
-if [[ ! -f "${ANTIDOTE_ZSH_PATH}" ]]; then
-  echo "error: antidote not found at ${ANTIDOTE_ZSH_PATH}!"
-  return
-fi
-source "${ANTIDOTE_ZSH_PATH}"
-antidote load
-
 # starship prompt
 eval "$(starship init zsh)"
 

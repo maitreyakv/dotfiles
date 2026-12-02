@@ -171,6 +171,12 @@ in
   # Install ZSH
   programs.zsh.enable = true;
 
+  # Configure Antidote to run with ZSH shells
+  programs.zsh.interactiveShellInit = ''
+    source ${pkgs.antidote}/share/antidote/antidote.zsh
+    antidote load
+  '';
+
   # Install firefox and set as default browser
   programs.firefox.enable = true;
   xdg.mime.defaultApplications = {
@@ -178,7 +184,6 @@ in
     "x-scheme-handler/https" = "firefox.desktop";
     "text/html" = "firefox.desktop";
   };
-
 
   # Allow OpenClaw install
   nixpkgs.config.permittedInsecurePackages = [
