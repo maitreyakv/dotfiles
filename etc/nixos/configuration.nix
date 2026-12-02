@@ -171,8 +171,14 @@ in
   # Install ZSH
   programs.zsh.enable = true;
 
-  # Install firefox.
+  # Install firefox and set as default browser
   programs.firefox.enable = true;
+  xdg.mime.defaultApplications = {
+    "x-scheme-handler/http" = "firefox.desktop";
+    "x-scheme-handler/https" = "firefox.desktop";
+    "text/html" = "firefox.desktop";
+  };
+
 
   # Allow OpenClaw install
   nixpkgs.config.permittedInsecurePackages = [
