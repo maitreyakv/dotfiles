@@ -11,7 +11,6 @@ let
   });
 
   addNatalia = (builtins.getEnv "ADD_NATALIA") == "1";
-  corsairKeyboard = (builtins.getEnv "CORSAIR_KEYBOARD") == "1";
 in
 
 {
@@ -138,7 +137,7 @@ in
 
 
   # ckb-next for corsair keyboard lights
-  systemd.services.ckb-next-daemon = lib.mkIf corsairKeyboard {
+  systemd.services.ckb-next-daemon = {
     enable = true;
     wantedBy = [ "multi-user.target" ];
     serviceConfig = {
@@ -147,7 +146,7 @@ in
   };
 
   # Start ckb-next, https://wiki.nixos.org/wiki/Corsair#Limitations
-  environment.etc."xdg/autostart/ckb-next.desktop".text = lib.mkIf corsairKeyboard ''
+  environment.etc."xdg/autostart/ckb-next.desktop".text = ''
     [Desktop Entry]
     Type=Application
     Name=ckb-next

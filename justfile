@@ -2,10 +2,10 @@ help:
   @just --list
 
 rebuild-home: link-configuration-nix stow
-  sudo env ADD_NATALIA=1 CORSAIR_KEYBOARD=1 nixos-rebuild switch
+  sudo env ADD_NATALIA=1 nixos-rebuild --max-jobs=auto switch
 
 rebuild-work: link-configuration-nix stow
-  sudo nixos-rebuild switch
+  sudo nixos-rebuild --max-jobs=auto switch
 
 # TODO: Move this to nix
 zeroclaw:
