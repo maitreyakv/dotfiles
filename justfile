@@ -7,10 +7,6 @@ rebuild-home: link-configuration-nix stow
 rebuild-work: link-configuration-nix stow
   sudo nixos-rebuild --max-jobs=auto switch
 
-# TODO: Move this to nix
-zeroclaw:
-  curl -fsSL https://github.com/zeroclaw-labs/zeroclaw/releases/download/v0.8.5/install.sh | sh
-
 stow:
   stow --no-folding --target="$HOME" home
 
