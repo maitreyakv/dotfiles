@@ -186,6 +186,7 @@ in
       settings = {
         "org/gnome/desktop/interface" = {
           monospace-font-name = "JetBrainsMono Nerd Font";
+          color-scheme = "prefer-dark";
         };
       };
     }
