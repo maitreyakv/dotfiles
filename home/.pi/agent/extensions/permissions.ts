@@ -5,17 +5,31 @@ export default function (pi: ExtensionAPI) {
     ctx.ui.notify("Permission extension loaded", "info");
   });
 
-  pi.on("tool_call", async (event) => {
+  pi.on("tool_call", async (event, ctx) => {
     switch (classifyTool(event.toolName)) {
       case "allow":
         return;
 
-      case "ask":
-        // TODO: Add UI confirmation dialog for tool approval
-        return {
-          block: true,
-          reason: `Tool '${event.toolName}' requires approval`,
-        };
+      case "ask": {
+        if (!ctx.hasUI) {
+          return {
+            block: true,
+            reason: `Tool '${event.toolName}' requires interactive approval`,
+          };
+        }
+
+        const approved = await ctx.ui.confirm(
+          `Approve '${event.toolName}'?`,
+          JSON.stringify(event.input, null, 2),
+        );
+        if (approved !== true) {
+          return {
+            block: true,
+            reason: `Tool '${event.toolName}' rejected by user`,
+          };
+        }
+        return;
+      }
 
       case "deny":
         return {
@@ -24,6 +38,7 @@ export default function (pi: ExtensionAPI) {
         };
     }
   });
+
 }
 
 function classifyTool(toolName: string): Decision {

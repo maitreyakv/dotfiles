@@ -15,6 +15,11 @@ link-configuration-nix:
     "$(realpath ./etc/nixos/configuration.nix)" \
     /etc/nixos/configuration.nix
 
+check: check-ts
+
+check-ts:
+  npx --no-install tsc --noEmit
+
 clean:
   sudo nix-collect-garbage -d \
     && nix-collect-garbage -d \
