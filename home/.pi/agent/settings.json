@@ -1,0 +1,12 @@
+{
+  "lastChangelogVersion": "1.6.0",
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-6.2-sol",
+  "defaultProjectTrust": "never",
+  "defaultTools": [
+    "read",
+    "grep",
+    "find",
+    "ls"
+  ]
+}

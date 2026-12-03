@@ -31,6 +31,7 @@ with pkgs; [
   openssl
   opentofu
   oxker
+  pi-coding-agent
   postgresql
   postgresql.pg_config
   protobuf

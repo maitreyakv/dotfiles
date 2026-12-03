@@ -12,7 +12,7 @@ zeroclaw:
   curl -fsSL https://github.com/zeroclaw-labs/zeroclaw/releases/download/v0.8.5/install.sh | sh
 
 stow:
-  stow --target="$HOME" home
+  stow --no-folding --target="$HOME" home
 
 link-configuration-nix:
   sudo ln -sfnT \
