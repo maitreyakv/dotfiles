@@ -1,4 +1,9 @@
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import {
+  createBashToolDefinition,
+  createEditToolDefinition,
+  createWriteToolDefinition,
+  type ExtensionAPI,
+} from "@earendil-works/pi-coding-agent";
 
 export default function (pi: ExtensionAPI) {
   pi.on("session_start", async (_event, ctx) => {
@@ -39,6 +44,31 @@ export default function (pi: ExtensionAPI) {
     }
   });
 
+  const cwd = process.cwd();
+
+  pi.registerTool({
+    ...createWriteToolDefinition(cwd),
+    name: "approved_write",
+    label: "Approved write",
+    promptSnippet: "Create or completely rewrite a file",
+    promptGuidelines: ["Use approved_write for new files or complete rewrites."],
+  });
+
+  pi.registerTool({
+    ...createEditToolDefinition(cwd),
+    name: "approved_edit",
+    label: "Approved edit",
+    promptSnippet: "Make targeted modifications to an existing file",
+    promptGuidelines: ["Use approved_edit for targeted modifications to existing files."],
+  });
+
+  pi.registerTool({
+    ...createBashToolDefinition(cwd),
+    name: "approved_bash",
+    label: "Approved bash",
+    promptSnippet: "Execute a shell command with user approval",
+    promptGuidelines: ["Use approved_bash to execute shell commands."],
+  });
 }
 
 function classifyTool(toolName: string): Decision {
@@ -51,9 +81,9 @@ function classifyTool(toolName: string): Decision {
       return "allow";
 
     // Tools that require manual approval
-    case "edit":
-    case "write":
-    case "bash":
+    case "approved_edit":
+    case "approved_write":
+    case "approved_bash":
       return "ask";
 
     // Deny everything else by default
