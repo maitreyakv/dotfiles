@@ -1,0 +1,27 @@
+{
+  "name": "dotfiles",
+  "version": "1.0.0",
+  "description": "My personal dotfiles (e.g. `.zshrc`, `.config/`, etc.) files and NixOS configuration files",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maitreyakv/dotfiles.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/maitreyakv/dotfiles/issues"
+  },
+  "homepage": "https://github.com/maitreyakv/dotfiles#readme",
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.8.0",
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2"
+  },
+  "private": true,
+  "type": "module"
+}

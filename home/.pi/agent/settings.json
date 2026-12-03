@@ -8,5 +8,6 @@
     "grep",
     "find",
     "ls"
-  ]
+  ],
+  "defaultThinkingLevel": "high"
 }
