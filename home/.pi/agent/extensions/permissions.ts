@@ -1,9 +1,6 @@
-import {
-  createBashToolDefinition,
-  createEditToolDefinition,
-  createWriteToolDefinition,
-  type ExtensionAPI,
-} from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+
+// TODO: Ensure mutation tools cannot execute if this extension fails to load or is disabled. Until then, manually verify
 
 export default function (pi: ExtensionAPI) {
   pi.on("session_start", async (_event, ctx) => {
@@ -27,6 +24,7 @@ export default function (pi: ExtensionAPI) {
           `Approve '${event.toolName}'?`,
           JSON.stringify(event.input, null, 2),
         );
+
         if (approved !== true) {
           return {
             block: true,
@@ -43,37 +41,11 @@ export default function (pi: ExtensionAPI) {
         };
     }
   });
-
-  const cwd = process.cwd();
-
-  pi.registerTool({
-    ...createWriteToolDefinition(cwd),
-    name: "approved_write",
-    label: "Approved write",
-    promptSnippet: "Create or completely rewrite a file",
-    promptGuidelines: ["Use approved_write for new files or complete rewrites."],
-  });
-
-  pi.registerTool({
-    ...createEditToolDefinition(cwd),
-    name: "approved_edit",
-    label: "Approved edit",
-    promptSnippet: "Make targeted modifications to an existing file",
-    promptGuidelines: ["Use approved_edit for targeted modifications to existing files."],
-  });
-
-  pi.registerTool({
-    ...createBashToolDefinition(cwd),
-    name: "approved_bash",
-    label: "Approved bash",
-    promptSnippet: "Execute a shell command with user approval",
-    promptGuidelines: ["Use approved_bash to execute shell commands."],
-  });
 }
 
 function classifyTool(toolName: string): Decision {
+  // Tools that are safe to run without approval (i.e. read-only tools)
   switch (toolName) {
-    // Tools that are safe to run without approval (i.e. read-only tools)
     case "read":
     case "grep":
     case "find":
@@ -81,9 +53,9 @@ function classifyTool(toolName: string): Decision {
       return "allow";
 
     // Tools that require manual approval
-    case "approved_edit":
-    case "approved_write":
-    case "approved_bash":
+    case "edit":
+    case "write":
+    case "bash":
       return "ask";
 
     // Deny everything else by default
