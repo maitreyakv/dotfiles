@@ -165,13 +165,16 @@ in
   '';
 
   systemd.user.services.rustup-default-stable = {
-    description = "Set the default Rust toolchain to stable";
+    description = "Install and update the stable Rust toolchain";
     wantedBy = [ "default.target" ];
     after = [ "network-online.target" ];
     unitConfig.ConditionUser = "maitreya";
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = "${pkgs.rustup}/bin/rustup default stable";
+      ExecStart = [
+        "${pkgs.rustup}/bin/rustup default stable"
+        "${pkgs.rustup}/bin/rustup update stable"
+      ];
     };
   };
 
