@@ -11,13 +11,14 @@ let
   });
 
   addNatalia = (builtins.getEnv "ADD_NATALIA") == "1";
+  rtx3070 = (builtins.getEnv "RTX_3070") == "1";
 in
 
 {
   imports =
     [ # Include the results of the hardware scan.
       /etc/nixos/hardware-configuration.nix
-    ];
+    ] ++ lib.optional rtx3070 ../../nix/nvidia.nix;
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -94,6 +95,8 @@ in
 
   # Allow certain unfree applications for work
   nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+    "nvidia-settings"
+    "nvidia-x11"
     "slack"
     "steam"
     "steam-unwrapped"
