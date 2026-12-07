@@ -7,7 +7,6 @@ with pkgs; [
   awscli2
   bat
   btop
-  busybox
   clang
   cmake
   curl.dev

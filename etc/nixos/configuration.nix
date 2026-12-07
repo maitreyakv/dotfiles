@@ -18,7 +18,10 @@ in
   imports =
     [ # Include the results of the hardware scan.
       /etc/nixos/hardware-configuration.nix
-    ] ++ lib.optional rtx3070 ../../nix/nvidia.nix;
+    ] ++ lib.optionals rtx3070 [
+      ../../nix/nvidia.nix
+      ../../nix/ollama.nix
+    ];
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -95,6 +98,13 @@ in
 
   # Allow certain unfree applications for work
   nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+    "cccl"
+    "cuda_crt"
+    "cuda_cudart"
+    "cuda_nvcc"
+    "cuda_nvrtc"
+    "libcublas"
+    "libnvvm"
     "nvidia-settings"
     "nvidia-x11"
     "slack"
