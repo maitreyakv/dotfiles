@@ -178,17 +178,26 @@ in
   '';
 
   systemd.user.services.rustup-default-stable = {
-    description = "Install and update the stable Rust toolchain";
+    description = "Install, update, and repair the stable Rust toolchain";
     wantedBy = [ "default.target" ];
     after = [ "network-online.target" ];
     unitConfig.ConditionUser = "maitreya";
+    path = [ pkgs.rustup ];
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = [
-        "${pkgs.rustup}/bin/rustup default stable"
-        "${pkgs.rustup}/bin/rustup update stable"
-      ];
     };
+    script = ''
+      rustup default stable
+      rustup update stable
+      if ! rustup run stable cargo --version ||
+        ! rustup run stable rustc --version; then
+        echo "Stable Rust toolchain is broken; reinstalling"
+        rustup toolchain uninstall stable
+        rustup default stable
+      fi
+      rustup run stable cargo --version
+      rustup run stable rustc --version
+    '';
   };
 
   fonts.packages = with pkgs; [
