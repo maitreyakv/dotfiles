@@ -1,0 +1,19 @@
+[bucket_list]
+down = ["down"]
+up = ["up"]
+
+[object_list]
+down = ["down"]
+up = ["up"]
+
+[object_detail]
+down = ["down"]
+up = ["up"]
+
+[object_preview]
+down = ["down"]
+up = ["up"]
+
+[select_dialog]
+down = ["down"]
+up = ["up"]
