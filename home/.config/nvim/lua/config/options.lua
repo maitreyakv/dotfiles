@@ -6,6 +6,8 @@
 vim.wo.relativenumber = false
 vim.opt.wrap = true
 
+vim.g.lazyvim_python_lsp = "ty"
+
 -- Function to set colorcolumn based on file type
 local function set_colorcolumn()
   local ft = vim.bo.filetype

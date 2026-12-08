@@ -12,6 +12,7 @@ return {
         "prettier",
         "prettierd",
         "tofu_ls",
+        "ty",
       },
     })
   end,
