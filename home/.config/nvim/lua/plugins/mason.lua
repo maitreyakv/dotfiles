@@ -11,6 +11,7 @@ return {
         "nil",
         "prettier",
         "prettierd",
+        "rust-analyzer",
         "tofu_ls",
         "ty",
       },
