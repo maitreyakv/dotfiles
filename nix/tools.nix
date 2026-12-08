@@ -5,6 +5,7 @@ with pkgs; [
   alacritty
   antidote
   awscli2
+  bacon
   bat
   btop
   clang
