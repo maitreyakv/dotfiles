@@ -14,6 +14,7 @@ with pkgs; [
   dbeaver-bin
   dnsutils
   entr
+  fd
   gh
   git
   glow
