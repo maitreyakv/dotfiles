@@ -18,6 +18,21 @@ check: check-ts
 check-ts:
   npx --no-install tsc --noEmit
 
+# Reset and reinstall Neovim application state
+reinstall-neovim: reset-neovim setup-neovim
+
+# Bootstrap Neovim plugins, tools, and parsers
+setup-neovim:
+  nvim --headless "+Lazy! restore" +qa
+  nvim --headless \
+    "+Lazy! load nvim-lspconfig" \
+    '+lua require("config.setup")' \
+    +qa
+  nvim --headless \
+    "+Lazy! load nvim-treesitter" \
+    '+lua require("nvim-treesitter").install(LazyVim.opts("nvim-treesitter").ensure_installed):wait(300000)' \
+    +qa
+
 # Update LazyVim and all Neovim plugins
 update-neovim:
   nvim --headless "+Lazy! sync" +qa
