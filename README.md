@@ -1,44 +1,104 @@
 # dotfiles
-My personal dotfiles (e.g. `.zshrc`, `.config/`, etc.) files and NixOS configuration files
+
+My personal dotfiles and NixOS configurations, managed using Nix flakes and GNU Stow.
 
 ## Requirements
 
-1. [Nix](https://nixos.org/download/) package manager
+- [Nix](https://nixos.org/download/) package manager
+- `nix-command` and `flakes` experimental features enabled
 
 ## Setup
 
-1. Clone repository into `~/.dotfiles`
+Clone the repository into `~/dotfiles`:
+
 ```bash
-nix-shell -p git --run "git clone https://github.com/maitreyakv/dotfiles .dotfiles"
+nix shell nixpkgs#git --command git clone https://github.com/maitreyakv/dotfiles ~/dotfiles
+cd ~/dotfiles
 ```
 
+Enter a temporary shell containing Just and GNU Stow:
 
-## Usage 
-
-### Emphemeral shell
-
-Included is a `shell.nix` file in your home directory, that lets you run `nix-shell` to create an ephemeral shell with the tools listed in [`tools.nix`](nix/tools.nix). 
-
-First, you must set up the config files for ZSH, NVIM, etc.
 ```bash
-cd .dotfiles && nix-shell -p gnumake --run "make home-config"
+nix shell --inputs-from . nixpkgs#just nixpkgs#stow
 ```
 
-Then, run
-```bash 
-nix-shell
-```
+Install the application configuration files:
 
-The tools are only available in the scope of the shell; once you `exit`, they are no longer available.
-
-### NixOS 
-
-You can install the full NixOS setup with 
-```bash 
-nix-shell -p gnumake --run make
-```
-
-and then 
 ```bash
-sudo nixos-rebuild switch && reboot
+just stow
+```
+
+## Usage
+
+### Ephemeral shell
+
+The flake provides a development shell containing the tools listed in [`nix/tools.nix`](nix/tools.nix).
+
+```bash
+nix develop --command zsh
+```
+
+The tools are available for the duration of the shell session.
+
+### NixOS
+
+The flake provides two NixOS configurations:
+
+- `home`: Home machine with NVIDIA drivers, Ollama, and additional user configuration.
+- `work`: Work machine with the standard configuration.
+
+The hardware configuration is managed locally by each machine and must be present at `/etc/nixos/hardware-configuration.nix`.
+
+Install or rebuild the appropriate configuration:
+
+```bash
+just rebuild-home
+```
+
+or:
+
+```bash
+just rebuild-work
+```
+
+Reboot if necessary.
+
+### Updates
+
+All flake dependencies are pinned in `flake.lock`.
+
+Update dependencies:
+
+```bash
+just update
+```
+
+Review the changes:
+
+```bash
+git diff flake.lock
+```
+
+Rebuild the appropriate NixOS configuration to apply the updates.
+
+Commit the updated lock file to share the same dependency revisions across machines.
+
+### Maintenance
+
+List available commands:
+
+```bash
+just --list
+```
+
+Run checks:
+
+```bash
+just check
+```
+
+Remove old generations, collect garbage, and optimize the Nix store:
+
+```bash
+just clean
 ```
