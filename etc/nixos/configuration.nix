@@ -20,6 +20,8 @@ in
       ../../nix/ollama.nix
     ];
 
+  nix.channel.enable = false;
+
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
