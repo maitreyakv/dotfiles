@@ -15,6 +15,7 @@ with pkgs; [
   dnsutils
   entr
   fd
+  fzf
   gh
   git
   glow
@@ -27,6 +28,7 @@ with pkgs; [
   k9s
   kubectl
   kubernetes-helm
+  lazygit
   mermaid-cli
   neovim
   nodejs_24
@@ -43,6 +45,7 @@ with pkgs; [
   ripgrep
   rustup
   shellcheck
+  sqlite.out
   ssm-session-manager-plugin
   starship
   stow
@@ -51,6 +54,7 @@ with pkgs; [
   tmux-xpanes
   tree
   trino-cli
+  ty
   unixtools.netstat
   unzip
   uv

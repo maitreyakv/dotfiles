@@ -18,6 +18,17 @@ check: check-ts
 check-ts:
   npx --no-install tsc --noEmit
 
+# Update LazyVim and all Neovim plugins
+update-neovim:
+  nvim --headless "+Lazy! sync" +qa
+
+# Reset Neovim application state without removing configuration
+reset-neovim:
+  rm -rf -- \
+    "${XDG_DATA_HOME:-$HOME/.local/share}/nvim" \
+    "${XDG_STATE_HOME:-$HOME/.local/state}/nvim" \
+    "${XDG_CACHE_HOME:-$HOME/.cache}/nvim"
+
 clean:
   sudo nix-collect-garbage -d \
     && nix-collect-garbage -d \
