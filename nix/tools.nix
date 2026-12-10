@@ -22,6 +22,7 @@ with pkgs; [
   gnumake
   grc
   imgcat
+  inotify-tools
   jdk
   jq
   just
