@@ -1,19 +1,17 @@
 help:
   @just --list
 
-rebuild-home: link-configuration-nix stow
-  sudo env ADD_NATALIA=1 RTX_3070=1 nixos-rebuild --max-jobs=auto switch
+rebuild-home: stow
+  sudo nixos-rebuild --max-jobs=auto switch --flake .#home --impure
 
-rebuild-work: link-configuration-nix stow
-  sudo nixos-rebuild --max-jobs=auto switch
+rebuild-work: stow
+  sudo nixos-rebuild --max-jobs=auto switch --flake .#work --impure
+
+update:
+  nix flake update
 
 stow:
   stow --no-folding --target="$HOME" home
-
-link-configuration-nix:
-  sudo ln -sfnT \
-    "$(realpath ./etc/nixos/configuration.nix)" \
-    /etc/nixos/configuration.nix
 
 check: check-ts
 

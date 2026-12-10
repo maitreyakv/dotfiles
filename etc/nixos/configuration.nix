@@ -2,16 +2,13 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ _config, pkgs, lib, ... }:
+{ _config, pkgs, lib, addNatalia, rtx3070, ... }:
 
 let
   # TODO: deduplicate w/ nix/apps.nix
   ckb-next-custom = pkgs.ckb-next.overrideAttrs (final: prev: {
     cmakeFlags = prev.cmakeFlags ++ [ "-DUSE_DBUS_MENU=0" ];
   });
-
-  addNatalia = (builtins.getEnv "ADD_NATALIA") == "1";
-  rtx3070 = (builtins.getEnv "RTX_3070") == "1";
 in
 
 {
