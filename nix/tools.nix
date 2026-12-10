@@ -53,6 +53,7 @@ with pkgs; [
   tmux
   tmux-xpanes
   tree
+  tree-sitter
   trino-cli
   ty
   unixtools.netstat
