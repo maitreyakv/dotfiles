@@ -111,10 +111,7 @@ in
     "steam-unwrapped"
   ];
 
-  nixpkgs.overlays = [
-    (import  ../../nix/overlays/pulumi.nix)
-    (import  ../../nix/overlays/pulumi-python.nix)
-  ];
+  nixpkgs.overlays = import ../../nix/overlays;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.maitreya = {

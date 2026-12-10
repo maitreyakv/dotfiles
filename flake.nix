@@ -5,45 +5,33 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
 
-  outputs = { self, nixpkgs }:
+  outputs = { nixpkgs, ... }:
     let
       system = "x86_64-linux";
 
       pkgs = import nixpkgs {
         inherit system;
+        overlays = import ./nix/overlays;
+      };
 
-        overlays = [
-          (import ./nix/overlays/pulumi.nix)
-          (import ./nix/overlays/pulumi-python.nix)
+      mkSystem = specialArgs: nixpkgs.lib.nixosSystem {
+        inherit system specialArgs;
+
+        modules = [
+          ./etc/nixos/configuration.nix
         ];
       };
     in
     {
       nixosConfigurations = {
-        home = nixpkgs.lib.nixosSystem {
-          inherit system;
-
-          specialArgs = {
-            addNatalia = true;
-            rtx3070 = true;
-          };
-
-          modules = [
-            ./etc/nixos/configuration.nix
-          ];
+        home = mkSystem {
+          addNatalia = true;
+          rtx3070 = true;
         };
 
-        work = nixpkgs.lib.nixosSystem {
-          inherit system;
-
-          specialArgs = {
-            addNatalia = false;
-            rtx3070 = false;
-          };
-
-          modules = [
-            ./etc/nixos/configuration.nix
-          ];
+        work = mkSystem {
+          addNatalia = false;
+          rtx3070 = false;
         };
       };
 
