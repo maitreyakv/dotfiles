@@ -5,7 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
 
-  outputs = { nixpkgs, ... }:
+  outputs = { self, nixpkgs, ... }:
     let
       system = "x86_64-linux";
 
@@ -19,6 +19,9 @@
 
         modules = [
           ./etc/nixos/configuration.nix
+          {
+            system.configurationRevision = self.rev or self.dirtyRev or null;
+          }
         ];
       };
     in
