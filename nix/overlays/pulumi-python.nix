@@ -1,7 +1,7 @@
 final: prev: {
   pulumiPackages = prev.pulumiPackages.overrideScope (pyFinal: pyPrev: {
     pulumi-python = pyPrev.pulumi-python.overrideAttrs (old: rec {
-      version = "3.278.0";
+      version = "3.280.0";
       src = final.fetchFromGitHub {
         owner = "pulumi";
         repo = "pulumi";

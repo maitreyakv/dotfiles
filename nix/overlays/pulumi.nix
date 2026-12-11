@@ -1,6 +1,6 @@
 final: prev: {
   pulumi = prev.pulumi.overrideAttrs (finalAttrs: prevAttrs: {
-    version = "3.278.0";
+    version = "3.280.0";
     src = prev.fetchFromGitHub {
       owner = "pulumi";
       repo = "pulumi";
