@@ -1,17 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-workspace_permission="--allow"
-
-if [[ "${1:-}" == "--read-only" ]]; then
-  workspace_permission="--read"
-  shift
-fi
+sandbox="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 
 exec nono run \
+  --profile "$sandbox/profile.json" \
   --allow-cwd \
-  "$workspace_permission" "$(pwd -P)" \
-  --read /nix/store \
   --block-net \
   --no-rollback \
   -- "$@"

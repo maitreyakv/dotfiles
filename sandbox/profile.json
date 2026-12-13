@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "name": "local-agent"
+  },
+  "filesystem": {
+    "read": [
+      "/nix/store"
+    ]
+  },
+  "workdir": {
+    "access": "readwrite"
+  },
+  "linux": {
+    "af_unix_mediation": "pathname"
+  },
+  "security": {
+    "capability_elevation": false
+  },
+  "environment": {
+    "allow_vars": [
+      "HOME",
+      "USER",
+      "LOGNAME",
+      "PATH",
+      "SHELL",
+      "TERM",
+      "COLORTERM",
+      "LANG",
+      "LC_*"
+    ]
+  }
+}
