@@ -5,10 +5,10 @@ final: prev: {
       owner = "pulumi";
       repo = "pulumi";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-RNqBv/Uovi2SsNeFkdyGHbrY6he2k/bFRravt3ZolCk=";
+      hash = "sha256-RbNcoVdFjonu3zqAM3vgGzGWeQ/WvbC6zf74uZ1SvhQ=";
       name = "pulumi";
     };
-    vendorHash = "sha256-m+3pueWgVihPnxGG4yUfmt73l2WaJ7c50jtZdVGN3d4=";
+    vendorHash = "sha256-Ud79mdIKooYzaWajM474FON6fLUwBMCbv0cF1IvZz3Y=";
     doCheck = false;
   });
 }
