@@ -18,6 +18,8 @@ check: check-ts
 check-ts:
   npx --no-install tsc --noEmit
 
+test: test-sandbox
+
 test-sandbox:
   uv run pytest -v sandbox/tests
 
