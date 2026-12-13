@@ -2,6 +2,9 @@
   "lastChangelogVersion": "1.6.0",
   "defaultProvider": "claude-code",
   "defaultModel": "default",
+  "enabledModels": [
+    "claude-code/*"
+  ],
   "defaultProjectTrust": "never",
   "defaultTools": [
     "read",
