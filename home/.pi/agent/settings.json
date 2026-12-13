@@ -9,5 +9,8 @@
     "find",
     "ls"
   ],
-  "defaultThinkingLevel": "high"
+  "defaultThinkingLevel": "high",
+  "packages": [
+    "https://github.com/earendil-works/pi-claude-code"
+  ]
 }
