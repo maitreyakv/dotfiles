@@ -18,10 +18,16 @@ check: check-ts
 check-ts:
   npx --no-install tsc --noEmit
 
-init: init-ts
+test-sandbox:
+  uv run pytest -v sandbox/tests
+
+init: init-ts init-py
 
 init-ts:
   npm install
+
+init-py:
+  uv sync
 
 # Reset and reinstall Neovim application state
 reinstall-neovim: reset-neovim setup-neovim
