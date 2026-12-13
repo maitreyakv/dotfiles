@@ -18,6 +18,11 @@ check: check-ts
 check-ts:
   npx --no-install tsc --noEmit
 
+init: init-ts
+
+init-ts:
+  npm install
+
 # Reset and reinstall Neovim application state
 reinstall-neovim: reset-neovim setup-neovim
 
