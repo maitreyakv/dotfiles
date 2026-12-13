@@ -17,7 +17,10 @@ export default function (pi: ExtensionAPI) {
   pi.on("tool_call", async (event, ctx) => {
     const policy = classifyTool(event.toolName);
     if (!policy) {
-      return { block: true, reason: `Tool '${event.toolName}' is not permitted` };
+      return {
+        block: true,
+        reason: `Tool '${event.toolName}' is not permitted`,
+      };
     }
 
     if (policy.path !== "none") {
@@ -41,7 +44,10 @@ export default function (pi: ExtensionAPI) {
     }
 
     if (!ctx.hasUI) {
-      return { block: true, reason: `Tool '${event.toolName}' requires interactive approval` };
+      return {
+        block: true,
+        reason: `Tool '${event.toolName}' requires interactive approval`,
+      };
     }
 
     const approved = await ctx.ui.confirm(
@@ -50,7 +56,10 @@ export default function (pi: ExtensionAPI) {
     );
 
     if (approved !== true) {
-      return { block: true, reason: `Tool '${event.toolName}' rejected by user` };
+      return {
+        block: true,
+        reason: `Tool '${event.toolName}' rejected by user`,
+      };
     }
   });
 }
@@ -106,7 +115,10 @@ async function isAuthorizedPath(
         await lstat(candidate);
         break;
       } catch (error) {
-        if (!allowMissing || (error as NodeJS.ErrnoException).code !== "ENOENT") {
+        if (
+          !allowMissing ||
+          (error as NodeJS.ErrnoException).code !== "ENOENT"
+        ) {
           return false;
         }
         const parent = dirname(candidate);
@@ -125,7 +137,7 @@ async function isAuthorizedPath(
     }
 
     const rel = relative(root, canonical);
-    return (!isAbsolute(rel) && rel !== ".." && !rel.startsWith(`..${sep}`));
+    return !isAbsolute(rel) && rel !== ".." && !rel.startsWith(`..${sep}`);
   } catch {
     return false;
   }
