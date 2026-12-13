@@ -9,6 +9,7 @@ with pkgs; [
   bat
   btop
   clang
+  claude-code
   cmake
   curl.dev
   dbeaver-bin

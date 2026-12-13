@@ -98,6 +98,7 @@ in
   # Allow certain unfree applications for work
   nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
     "cccl"
+    "claude-code"
     "cuda_crt"
     "cuda_cudart"
     "cuda_nvcc"

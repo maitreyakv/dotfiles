@@ -18,13 +18,17 @@ check: check-ts
 check-ts:
   npx --no-install tsc --noEmit
 
-init: init-ts init-py
+init: init-ts init-py init-claude
 
 init-ts:
   npm install
 
 init-py:
   uv sync
+
+init-claude:
+  claude auth login
+  claude auth status
 
 # Reset and reinstall Neovim application state
 reinstall-neovim: reset-neovim setup-neovim
