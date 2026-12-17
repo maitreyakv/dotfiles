@@ -31,6 +31,7 @@ with pkgs; [
   kubectl
   kubernetes-helm
   lazygit
+  maven
   mermaid-cli
   neovim
   nodejs_24
