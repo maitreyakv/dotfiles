@@ -9,6 +9,7 @@ return {
       typescript = { "prettierd", "prettier" },
       typescriptreact = { "prettierd", "prettier" },
       vue = { "prettierd", "prettier" },
+      xml = { "xmlformatter" },
     },
   },
 }

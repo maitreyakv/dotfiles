@@ -5,6 +5,7 @@ return {
       "prettier",
       "prettierd",
       "rust-analyzer",
+      "xmlformatter",
     },
   },
 }
